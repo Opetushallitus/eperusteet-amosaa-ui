@@ -192,7 +192,7 @@ export class TutkinnonOsaStore implements IEditoitava {
         },
       },
       omaTutkinnonosa: {
-        ...koodiValidator(4, true, true),
+        ...koodiValidator(4, true, true, 25),
       },
     };
   });
