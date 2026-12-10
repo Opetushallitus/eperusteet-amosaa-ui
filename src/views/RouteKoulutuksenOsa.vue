@@ -35,16 +35,10 @@
             {{ $t(koulutuksenOsaTavoitteetOtsikko(koulutustyyppi)) }}
           </h3>
           <ep-form-group :label="$t('opiskelija')">
-            <template v-if="perusteenOsa.tavoitteet.length > 0">
-              <ul class="mb-0">
-                <li
-                  v-for="tavoite in perusteenOsa.tavoitteet"
-                  :key="tavoite.id"
-                >
-                  {{ $kaanna(tavoite) }}
-                </li>
-              </ul>
-            </template>
+            <EpKoulutuksenOsaTavoitteet
+              :tavoitteet="perusteenOsa.tavoitteet"
+              :tavoiteryhmat="perusteenOsa.tavoiteryhmat"
+            />
             <template v-if="koulutuksenosa.paikallinenTarkennus && paikallisetTavoitteetListana">
               <EpSortableTextList
                 v-model="koulutuksenosa.paikallinenTarkennus.tavoitteet"
@@ -53,21 +47,6 @@
                 {{ $t('lisaa-tavoite') }}
               </EpSortableTextList>
             </template>
-            <div
-              v-for="(ryhma, index) in perusteenOsa.tavoiteryhmat"
-              :key="ryhma.id ?? index"
-              class="mb-4"
-            >
-              <h4>{{ $kaanna(ryhma.otsikko) }}</h4>
-              <ul>
-                <li
-                  v-for="(tavoite, tavoiteIndex) in ryhma.tavoitteet"
-                  :key="tavoiteIndex"
-                >
-                  {{ $kaanna(tavoite) }}
-                </li>
-              </ul>
-            </div>
           </ep-form-group>
           <template v-if="koulutuksenosa.paikallinenTarkennus && !paikallisetTavoitteetListana">
             <ep-form-group :label="$t('paikallinen-teksti')">
@@ -226,6 +205,7 @@ import EpContent from '@shared/components/EpContent/EpContent.vue';
 import EpAlert from '@shared/components/EpAlert/EpAlert.vue';
 import EpKoodistoTekstillaSelect from '@shared/components/EpKoodistoSelect/EpKoodistoTekstillaSelect.vue';
 import EpSortableTextList from '@shared/components/EpSortableTextList/EpSortableTextList.vue';
+import EpKoulutuksenOsaTavoitteet from '@shared/components/EpKoulutuksenosa/EpKoulutuksenOsaTavoitteet.vue';
 import EpKoulutuksenJarjestajaSelect from '@shared/components/EpKoulutuksenJarjestajaSelect/EpKoulutuksenJarjestajaSelect.vue';
 import EpFormGroup from '@shared/components/forms/EpFormGroup.vue';
 
