@@ -93,7 +93,7 @@ const tyypit = computed(() => {
 
 const tableFields = computed(() => {
   if (isOrganisaatioRyhma.value) {
-    return ['nimi', 'tila', 'muokattu'];
+    return ['nimi', 'tila', 'muokattu', 'toiminnot'];
   }
 
   return undefined;
