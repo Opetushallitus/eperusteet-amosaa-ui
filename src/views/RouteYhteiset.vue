@@ -47,6 +47,6 @@ const props = defineProps<{
 }>();
 
 const tableFields = computed(() => {
-  return ['nimi', 'tila', 'muokattu', 'voimaantulo', 'paatospaivamaara'];
+  return ['nimi', 'tila', 'muokattu', 'voimaantulo', 'paatospaivamaara', 'toiminnot'];
 });
 </script>

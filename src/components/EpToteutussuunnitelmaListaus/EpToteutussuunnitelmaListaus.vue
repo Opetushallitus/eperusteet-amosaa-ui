@@ -348,10 +348,7 @@ const items = computed(() => {
 });
 
 const fields = computed(() => {
-  return _.filter(initialFields.value, (field: any) =>
-    !props.fieldKeys
-    || _.includes(props.fieldKeys, field.key)
-    || (field.key === 'toiminnot' && _.includes(props.fieldKeys, 'tila')));
+  return _.filter(initialFields.value, (field: any) => !props.fieldKeys || _.includes(props.fieldKeys, field.key));
 });
 
 const initialFields = computed((): TableField[] => {
