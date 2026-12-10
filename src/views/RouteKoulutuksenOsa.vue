@@ -53,6 +53,21 @@
                 {{ $t('lisaa-tavoite') }}
               </EpSortableTextList>
             </template>
+            <div
+              v-for="(ryhma, index) in perusteenOsa.tavoiteryhmat"
+              :key="ryhma.id ?? index"
+              class="mb-4"
+            >
+              <h4>{{ $kaanna(ryhma.otsikko) }}</h4>
+              <ul>
+                <li
+                  v-for="(tavoite, tavoiteIndex) in ryhma.tavoitteet"
+                  :key="tavoiteIndex"
+                >
+                  {{ $kaanna(tavoite) }}
+                </li>
+              </ul>
+            </div>
           </ep-form-group>
           <template v-if="koulutuksenosa.paikallinenTarkennus && !paikallisetTavoitteetListana">
             <ep-form-group :label="$t('paikallinen-teksti')">
