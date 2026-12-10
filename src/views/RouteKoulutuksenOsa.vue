@@ -35,10 +35,16 @@
             {{ $t(koulutuksenOsaTavoitteetOtsikko(koulutustyyppi)) }}
           </h3>
           <ep-form-group :label="$t('opiskelija')">
-            <EpKoulutuksenOsaTavoitteet
-              :tavoitteet="perusteenOsa.tavoitteet"
-              :tavoiteryhmat="perusteenOsa.tavoiteryhmat"
-            />
+            <template v-if="perusteenOsa.tavoitteet.length > 0">
+              <ul class="mb-0">
+                <li
+                  v-for="tavoite in perusteenOsa.tavoitteet"
+                  :key="tavoite.id"
+                >
+                  {{ $kaanna(tavoite) }}
+                </li>
+              </ul>
+            </template>
             <template v-if="koulutuksenosa.paikallinenTarkennus && paikallisetTavoitteetListana">
               <EpSortableTextList
                 v-model="koulutuksenosa.paikallinenTarkennus.tavoitteet"
@@ -47,6 +53,7 @@
                 {{ $t('lisaa-tavoite') }}
               </EpSortableTextList>
             </template>
+            <EpKoulutuksenOsaTavoiteryhmat :tavoiteryhmat="perusteenOsa.tavoiteryhmat" />
           </ep-form-group>
           <template v-if="koulutuksenosa.paikallinenTarkennus && !paikallisetTavoitteetListana">
             <ep-form-group :label="$t('paikallinen-teksti')">
@@ -205,7 +212,7 @@ import EpContent from '@shared/components/EpContent/EpContent.vue';
 import EpAlert from '@shared/components/EpAlert/EpAlert.vue';
 import EpKoodistoTekstillaSelect from '@shared/components/EpKoodistoSelect/EpKoodistoTekstillaSelect.vue';
 import EpSortableTextList from '@shared/components/EpSortableTextList/EpSortableTextList.vue';
-import EpKoulutuksenOsaTavoitteet from '@shared/components/EpKoulutuksenosa/EpKoulutuksenOsaTavoitteet.vue';
+import EpKoulutuksenOsaTavoiteryhmat from '@shared/components/EpKoulutuksenosa/EpKoulutuksenOsaTavoiteryhmat.vue';
 import EpKoulutuksenJarjestajaSelect from '@shared/components/EpKoulutuksenJarjestajaSelect/EpKoulutuksenJarjestajaSelect.vue';
 import EpFormGroup from '@shared/components/forms/EpFormGroup.vue';
 
