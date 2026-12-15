@@ -53,6 +53,7 @@
                 {{ $t('lisaa-tavoite') }}
               </EpSortableTextList>
             </template>
+            <EpKoulutuksenOsaTavoiteryhmat :tavoiteryhmat="perusteenOsa.tavoiteryhmat" />
           </ep-form-group>
           <template v-if="koulutuksenosa.paikallinenTarkennus && !paikallisetTavoitteetListana">
             <ep-form-group :label="$t('paikallinen-teksti')">
@@ -211,6 +212,7 @@ import EpContent from '@shared/components/EpContent/EpContent.vue';
 import EpAlert from '@shared/components/EpAlert/EpAlert.vue';
 import EpKoodistoTekstillaSelect from '@shared/components/EpKoodistoSelect/EpKoodistoTekstillaSelect.vue';
 import EpSortableTextList from '@shared/components/EpSortableTextList/EpSortableTextList.vue';
+import EpKoulutuksenOsaTavoiteryhmat from '@shared/components/EpKoulutuksenosa/EpKoulutuksenOsaTavoiteryhmat.vue';
 import EpKoulutuksenJarjestajaSelect from '@shared/components/EpKoulutuksenJarjestajaSelect/EpKoulutuksenJarjestajaSelect.vue';
 import EpFormGroup from '@shared/components/forms/EpFormGroup.vue';
 
