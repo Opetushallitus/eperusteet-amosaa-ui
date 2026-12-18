@@ -282,8 +282,7 @@ function naytaOpiskelija(isEditing: boolean) {
   const paikallinenTarkennus = editointiStore.value?.data.koulutuksenosa.paikallinenTarkennus;
   const paikallinenListaNakyvissa = paikallisetTavoitteetListana.value && paikallinenTarkennus != null
     && (isEditing || paikallinenTarkennus.tavoitteet?.length > 0);
-  return !perusteenOsa.value?.tavoiteryhmat?.length
-    && (perusteenOsa.value?.tavoitteet?.length > 0 || paikallinenListaNakyvissa);
+  return perusteenOsa.value?.tavoitteet?.length > 0 || paikallinenListaNakyvissa;
 }
 
 const fetch = async () => {
