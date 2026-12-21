@@ -110,8 +110,8 @@
           </template>
         </div>
       </div>
-      <hr>
-      <div class="flex flex-wrap w-full">
+      <hr v-if="!onTelma">
+      <div v-if="!onTelma" class="flex flex-wrap w-full">
         <div class="w-full md:w-5/6">
           <ep-form-group>
             <template #label>
@@ -142,8 +142,8 @@
           </template>
         </div>
       </div>
-      <hr>
-      <div class="flex flex-wrap w-full">
+      <hr v-if="!onTelma">
+      <div v-if="!onTelma" class="flex flex-wrap w-full">
         <div class="w-full md:w-5/6">
           <ep-form-group>
             <template #label>
@@ -223,6 +223,7 @@ import { getKoodistoSivutettuna, KoodistoSelectStore } from '@shared/components/
 import { ToteutussuunnitelmaStore } from '@/stores/ToteutussuunnitelmaStore';
 import { Koodisto } from '@shared/api/eperusteet';
 import { OpetussuunnitelmaDto, Sisaltoviitteet } from '@shared/api/amosaa';
+import { Koulutustyyppi } from '@shared/tyypit';
 import { $t, $kaanna } from '@shared/utils/globals';
 import { koulutuksenOsaLaajuusYksikko, koulutuksenOsaTavoitteetOtsikko } from '@shared/utils/perusteet';
 
@@ -311,6 +312,7 @@ watch(toteutussuunnitelma, () => {
   fetch();
 }, { immediate: true });
 const koulutustyyppi = computed(() => toteutussuunnitelma.value?.koulutustyyppi);
+const onTelma = computed(() => koulutustyyppi.value === Koulutustyyppi.telmavalmentava);
 
 </script>
 
