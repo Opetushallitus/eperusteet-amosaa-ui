@@ -34,7 +34,7 @@
           <h3 class="mb-4">
             {{ $t(koulutuksenOsaTavoitteetOtsikko(koulutustyyppi)) }}
           </h3>
-          <ep-form-group :label="naytaOpiskelija(isEditing) ? $t('opiskelija') : undefined">
+          <ep-form-group :label="opiskelijaOtsikko(isEditing)">
             <template v-if="perusteenOsa.tavoitteet.length > 0">
               <ul class="mb-0">
                 <li
@@ -279,11 +279,11 @@ const paikallisetTavoitteetListana = computed(() => {
   return editointiStore.value?.data.koulutuksenosa.nimiKoodi === 'koulutuksenosattuva_104';
 });
 
-function naytaOpiskelija(isEditing: boolean) {
+function opiskelijaOtsikko(isEditing: boolean) {
   const paikallinenTarkennus = editointiStore.value?.data.koulutuksenosa.paikallinenTarkennus;
   const paikallinenListaNakyvissa = paikallisetTavoitteetListana.value && paikallinenTarkennus != null
     && (isEditing || paikallinenTarkennus.tavoitteet?.length > 0);
-  return perusteenOsa.value?.tavoitteet?.length > 0 || paikallinenListaNakyvissa;
+  return perusteenOsa.value?.tavoitteet?.length > 0 || paikallinenListaNakyvissa ? $t('opiskelija') : undefined;
 }
 
 const fetch = async () => {
