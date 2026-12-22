@@ -34,7 +34,7 @@
           <h3 class="mb-4">
             {{ $t(koulutuksenOsaTavoitteetOtsikko(koulutustyyppi)) }}
           </h3>
-          <ep-form-group :label="$t('opiskelija')">
+          <ep-form-group :label="opiskelijaOtsikko(isEditing)">
             <template v-if="perusteenOsa.tavoitteet.length > 0">
               <ul class="mb-0">
                 <li
@@ -110,8 +110,8 @@
           </template>
         </div>
       </div>
-      <hr>
-      <div class="flex flex-wrap w-full">
+      <hr v-if="!onTelma">
+      <div v-if="!onTelma" class="flex flex-wrap w-full">
         <div class="w-full md:w-5/6">
           <ep-form-group>
             <template #label>
@@ -142,8 +142,8 @@
           </template>
         </div>
       </div>
-      <hr>
-      <div class="flex flex-wrap w-full">
+      <hr v-if="!onTelma">
+      <div v-if="!onTelma" class="flex flex-wrap w-full">
         <div class="w-full md:w-5/6">
           <ep-form-group>
             <template #label>
@@ -223,6 +223,7 @@ import { getKoodistoSivutettuna, KoodistoSelectStore } from '@shared/components/
 import { ToteutussuunnitelmaStore } from '@/stores/ToteutussuunnitelmaStore';
 import { Koodisto } from '@shared/api/eperusteet';
 import { OpetussuunnitelmaDto, Sisaltoviitteet } from '@shared/api/amosaa';
+import { Koulutustyyppi } from '@shared/tyypit';
 import { $t, $kaanna } from '@shared/utils/globals';
 import { koulutuksenOsaLaajuusYksikko, koulutuksenOsaTavoitteetOtsikko } from '@shared/utils/perusteet';
 
@@ -278,6 +279,13 @@ const paikallisetTavoitteetListana = computed(() => {
   return editointiStore.value?.data.koulutuksenosa.nimiKoodi === 'koulutuksenosattuva_104';
 });
 
+function opiskelijaOtsikko(isEditing: boolean) {
+  const paikallinenTarkennus = editointiStore.value?.data.koulutuksenosa.paikallinenTarkennus;
+  const paikallinenListaNakyvissa = paikallisetTavoitteetListana.value && paikallinenTarkennus != null
+    && (isEditing || paikallinenTarkennus.tavoitteet?.length > 0);
+  return perusteenOsa.value?.tavoitteet?.length > 0 || paikallinenListaNakyvissa ? $t('opiskelija') : undefined;
+}
+
 const fetch = async () => {
   editointiStore.value = new EditointiStore(
     new KoulutuksenosaStore(
@@ -304,6 +312,7 @@ watch(toteutussuunnitelma, () => {
   fetch();
 }, { immediate: true });
 const koulutustyyppi = computed(() => toteutussuunnitelma.value?.koulutustyyppi);
+const onTelma = computed(() => koulutustyyppi.value === Koulutustyyppi.telmavalmentava);
 
 </script>
 
